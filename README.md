@@ -1,14 +1,20 @@
 # Remote Control Dashboard
 
-Web-based dashboard for remote device management and monitoring.
+Web page that groups the remote access tools of a PC: terminal, local AI and game streaming.
 
 ## Description
 
-A React-based dashboard application for monitoring and controlling remote devices. Built with modern web technologies for a responsive user experience.
+A small React application with three views:
+
+- **Terminal**: embeds a web terminal such as [ttyd](https://github.com/tsl0922/ttyd), expected at `http://localhost:7681`
+- **IA**: embeds [Ollama](https://ollama.com), expected at `http://localhost:11434`
+- **Jeux**: link that opens Moonlight on the phone
+
+These services are not included: start them separately.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+
 - npm or yarn
 
 ## Installation
@@ -27,14 +33,8 @@ npm run dev
 
 ## Configuration
 
-### Environment Variables
-
-Create a `.env` file:
-
-```bash
-VITE_API_URL=http://localhost:3000/api
-VITE_WS_URL=ws://localhost:3000
-```
+The addresses are set in `src/views/TerminalView.tsx` and `src/views/IAView.tsx`. `localhost` is the machine
+that runs the browser: to use the dashboard from another device, put the address of the PC there.
 
 ## Usage
 
@@ -55,10 +55,9 @@ npm run preview
 
 ## Features
 
-- Real-time device monitoring
-- Remote command execution
-- Status dashboard
-- Responsive design
+- Embedded web terminal
+- Embedded Ollama page
+- Moonlight shortcut
 
 ## Project Structure
 
@@ -66,10 +65,9 @@ npm run preview
 remote-control-dashboard/
  src/
     components/     # React components
-    hooks/          # Custom hooks
-    services/       # API services
+    views/          # Terminal, IA and games views
     App.tsx         # Main application
- public/             # Static assets
+ index.html          # Page
  package.json        # Dependencies
 ```
 
